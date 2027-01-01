@@ -2,7 +2,7 @@
 
 Deep learning image classification of cassava leaves into five classes, with a Streamlit dashboard for real-time inference.
 
-**Dashboard:** ADD_YOUR_DASHBOARD_URL_HERE
+**Dashboard:** https://cassava-leaf-classification-fhnuzvrfsunxyzywmanbd8.streamlit.app/
 
 ## Models
 1. Custom CNN (baseline, trained from scratch)

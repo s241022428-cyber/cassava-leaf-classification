@@ -29,7 +29,6 @@ def load_model():
 
 
 def preprocess(image):
-    # sama macam training: resize 224x224, uint8
     x = tf.image.resize(np.array(image), (224, 224))
     return tf.cast(x, tf.uint8)[None, ...]
 
@@ -75,6 +74,6 @@ if probs[best] < LOW_CONFIDENCE:
     st.warning("Low confidence. Try a clearer, closer photo of a single leaf.")
 
 st.write("**Probability for each class**")
-st.bar_chart(pd.DataFrame({"Probability": probs}, index=CLASSES), horizontal=True)
+st.bar_chart(pd.DataFrame({"Probability": probs}, index=["CBB", "CBSD", "CGM", "CMD", "Healthy"]), horizontal=True)
 st.caption("For educational use. The model only knows these five classes and will "
            "still give an answer for images that are not cassava leaves.")

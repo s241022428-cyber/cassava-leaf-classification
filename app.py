@@ -99,13 +99,17 @@ with right:
             elapsed_ms = (time.perf_counter() - start) * 1000
             best = int(probs.argmax())
 
-            show = st.success if SHORT[best] == "Healthy" else st.warning
-            show(f"**Prediction: {CLASSES[best]}**")
+            if probs[best] < LOW_CONFIDENCE:
+                st.error("**Uncertain result.** This may not be a clear cassava leaf photo. "
+                         f"Closest match: {CLASSES[best]}.")
+            else:
+                show = st.success if SHORT[best] == "Healthy" else st.warning
+                show(f"**Prediction: {CLASSES[best]}**")
             col1, col2 = st.columns(2)
             col1.metric("Confidence", f"{probs[best]:.1%}")
             col2.metric("Inference time", f"{elapsed_ms:.0f} ms")
             if probs[best] < LOW_CONFIDENCE:
-                st.warning("Low confidence. Try a clearer, closer photo of a single leaf.")
+                st.caption("Try a clearer, closer photo of a single cassava leaf.")
 
             st.write("**Probability for each class**")
             st.bar_chart(pd.DataFrame({"Probability": probs}, index=SHORT),

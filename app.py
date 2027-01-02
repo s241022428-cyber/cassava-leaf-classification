@@ -37,7 +37,6 @@ def load_model():
 
 
 def preprocess(image):
-    # same as training: resize to 224x224, uint8
     x = tf.image.resize(np.array(image), (224, 224))
     return tf.cast(x, tf.uint8)[None, ...]
 
@@ -46,7 +45,7 @@ st.markdown(
     """
     <div style="background:linear-gradient(120deg,#1B5E20,#66BB6A);padding:28px 32px;
                 border-radius:16px;margin-bottom:20px">
-      <div style="color:#fff;font-size:2.2rem;font-weight:700">🌿 Cassava Leaf Disease Detector</div>
+      <div style="color:#fff;font-size:clamp(1.5rem,5vw,2.2rem);font-weight:700">🌿 Cassava Leaf Disease Detector</div>
       <div style="color:#E8F5E9;font-size:1.05rem">
         Upload or capture a leaf photo to get an instant prediction.</div>
     </div>
